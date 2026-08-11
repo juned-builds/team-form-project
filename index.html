@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Simple Form</title>
     <link rel="stylesheet" href="UI.css">
 </head>
+
 <body>
 
     <h1>Contact Form</h1>
@@ -23,25 +25,89 @@
         <textarea id="message" name="message" rows="5" cols="30"></textarea><br><br>
 
         <label for="gender">Gender:</label><br>
+
         <input type="radio" id="male" name="gender" value="male">
         <label for="male">Male</label>
+
         <input type="radio" id="female" name="gender" value="female">
-        <label for="female">Female</label><br><br>
+        <label for="female">Female</label>
+
+        <br><br>
 
         <label for="country">Country:</label><br>
+
         <select id="country" name="country">
             <option value="india">India</option>
             <option value="usa">USA</option>
             <option value="uk">UK</option>
-        </select><br><br>
+        </select>
+
+        <br><br>
 
         <input type="checkbox" id="subscribe" name="subscribe" value="yes">
-        <label for="subscribe">Subscribe to newsletter</label><br><br>
+        <label for="subscribe">Subscribe to newsletter</label>
+
+        <br><br>
 
         <input type="submit" value="Submit">
         <input type="reset" value="Reset">
+
     </form>
 
-</body>
-</html>
 
+    <script>
+
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const data = {
+
+                name: document.getElementById("name").value,
+
+                email: document.getElementById("email").value,
+
+                phone: document.getElementById("phone").value,
+
+                message: document.getElementById("message").value,
+
+                gender: document.querySelector(
+                    'input[name="gender"]:checked'
+                )?.value || "",
+
+                country: document.getElementById("country").value,
+
+                subscribe: document.getElementById("subscribe").checked
+                    ? "yes"
+                    : "no"
+            };
+
+
+            fetch("https://script.google.com/macros/s/AKfycbwmoZUw85XwWVAb1Zrjrjwh-gVWcby1diTVeyI7uBs7WIXQx-ClB5ZRgoEshr5FV1VN/exec", {
+
+                method: "POST",
+
+                mode: "no-cors",
+
+                headers: {
+                    "Content-Type": "text/plain"
+                },
+
+                body: JSON.stringify(data)
+
+            });
+
+
+            alert("Form submitted!");
+
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
