@@ -1,12 +1,12 @@
 [
     {
         "id": 1,
-        "name": "Bhargav",
-        "email": "b123@gmail.com",
-        "phone": "9898293123",
-        "message": "Hello mittr",
+        "name": "Test User",
+        "email": "test@example.com",
+        "phone": "0000000000",
+        "message": "Hello",
         "gender": "male",
-        "country": "india",
+        "country": "India",
         "subscribe": "yes"
     }
 ]
